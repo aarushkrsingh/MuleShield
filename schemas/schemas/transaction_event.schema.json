@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MuleShieldTransactionEvent",
+  "type": "object",
+  "required": [
+    "txn_id",
+    "timestamp",
+    "sender",
+    "receiver",
+    "amount",
+    "currency",
+    "channel",
+    "device_id",
+    "ip",
+    "geo"
+  ],
+  "properties": {
+    "txn_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "sender": { "type": "string" },
+    "receiver": { "type": "string" },
+    "amount": { "type": "number", "minimum": 0.01 },
+    "currency": { "type": "string", "enum": ["INR"] },
+    "channel": { "type": "string", "enum": ["UPI"] },
+    "device_id": { "type": "string" },
+    "ip": { "type": "string" },
+    "geo": {
+      "type": "object",
+      "required": ["city", "state", "country", "lat", "lon"],
+      "properties": {
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "country": { "type": "string" },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "is_new_device_for_sender": { "type": "boolean" },
+        "sender_account_age_days": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

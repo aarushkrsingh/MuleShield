@@ -1,0 +1,46 @@
+[
+  {
+    "txn_id": "TXN_20261128_000001",
+    "timestamp": "2026-11-28T05:30:12Z",
+    "sender": "ACC_1001",
+    "receiver": "ACC_KIRANA_01",
+    "amount": 240.00,
+    "currency": "INR",
+    "channel": "UPI",
+    "device_id": "DEV_1101",
+    "ip": "103.21.244.10",
+    "geo": {
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "country": "IN",
+      "lat": 23.2599,
+      "lon": 77.4126
+    },
+    "meta": {
+      "is_new_device_for_sender": false,
+      "sender_account_age_days": 620
+    }
+  },
+  {
+    "txn_id": "TXN_20261128_000002",
+    "timestamp": "2026-11-28T05:31:05Z",
+    "sender": "ACC_9001",
+    "receiver": "ACC_MULE_01",
+    "amount": 4999.00,
+    "currency": "INR",
+    "channel": "UPI",
+    "device_id": "DEV_SHARED_77",
+    "ip": "49.36.128.44",
+    "geo": {
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "country": "IN",
+      "lat": 22.7196,
+      "lon": 75.8577
+    },
+    "meta": {
+      "is_new_device_for_sender": true,
+      "sender_account_age_days": 14
+    }
+  }
+]
