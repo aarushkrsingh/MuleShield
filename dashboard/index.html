@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MuleShield Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">MULE<span>SHIELD</span></div>
+    <div class="sim-note">Simulated: synthetic data, no real payments or accounts</div>
+    <div class="controls">
+      <label class="auto"><input type="checkbox" id="auto"> Auto-refresh</label>
+      <button id="btn-demo" class="btn primary">Load demo data</button>
+      <button id="btn-reset" class="btn">Reset</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="stats" class="stats" aria-label="Summary numbers"></section>
+
+    <div class="grid">
+      <section class="card cases">
+        <h2>Cases <span class="hint">connected groups of flagged accounts</span></h2>
+        <div id="cases" class="case-list"></div>
+      </section>
+
+      <section class="card graphcard">
+        <div class="graph-head">
+          <h2 id="graph-title">Network graph</h2>
+          <form id="search" class="search">
+            <input id="search-input" placeholder="Search an account, e.g. mule0083@upi" aria-label="Account to show in graph">
+            <button class="btn" type="submit">Show</button>
+          </form>
+        </div>
+        <div id="cy" aria-label="Network graph of accounts, devices and payments"></div>
+        <div class="legend">
+          <span><i class="dot normal"></i>Normal</span>
+          <span><i class="dot watch"></i>Watch</span>
+          <span><i class="dot review"></i>Flagged for review</span>
+          <span><i class="dot lien"></i>Simulated lien</span>
+          <span><i class="dot infra diamond"></i>Device</span>
+          <span><i class="dot infra hex"></i>IP address</span>
+          <span class="muted">Dark outline = part of the selected case</span>
+        </div>
+      </section>
+
+      <section class="card detail">
+        <h2 id="detail-title">Details</h2>
+        <div id="detail"><p class="muted">Select a case, a payment or a node in the graph.</p></div>
+      </section>
+    </div>
+
+    <section class="card tablecard">
+      <div class="table-head">
+        <h2>Payments</h2>
+        <label>Show
+          <select id="filter">
+            <option value="flagged" selected>Flagged (warned + blocked)</option>
+            <option value="">All payments</option>
+            <option value="block">Blocked (simulated)</option>
+            <option value="warn">Warned</option>
+            <option value="approve">Approved</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Payment</th><th>From &rarr; To</th><th class="num">Amount</th><th>Risk score</th><th>Decision</th><th>Why</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/cytoscape.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
